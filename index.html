@@ -65,11 +65,12 @@ h1 mark { background: var(--yellow); padding: 0 .12em; border: 3px solid var(--i
 .hero p.lede { font-size: 1.15rem; max-width: 52ch; margin: 0 0 14px; }
 .hero .stackline { font-family: var(--f-mono); font-weight: 700; margin: 0 0 28px; }
 .cta { display: flex; gap: 18px; flex-wrap: wrap; }
-.avatar { position: relative; border: 3px solid var(--ink); box-shadow: var(--shadow); background: var(--blue); aspect-ratio: 4/5; max-width: 380px; width: 100%; margin-inline: auto; display: grid; place-items: center; overflow: hidden; }
+.avatar { position: relative; border: 3px solid var(--ink); box-shadow: var(--shadow); background: var(--orange); border-radius: 50%; aspect-ratio: 1 / 1; max-width: 380px; width: 100%; margin-inline: auto; display: grid; place-items: center; overflow: hidden; }
+.avatar-tag { max-width: 380px; margin: 22px auto 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--ink); color: var(--paper); font-family: var(--f-mono); font-size: 12px; font-weight: 700; padding: 8px 14px; border: 3px solid var(--ink); box-shadow: var(--shadow-sm); }
 .avatar span { font-family: var(--f-display); font-size: clamp(6rem, 20vw, 10rem); color: var(--yellow); -webkit-text-stroke: 3px var(--ink); line-height: 1; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .avatar-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: var(--ink); color: var(--paper); font-family: var(--f-mono); font-size: 12px; padding: 6px 12px; display: flex; justify-content: space-between; }
-.sticker { position: absolute; right: -6px; top: -14px; z-index: 3; background: var(--pink); border: 3px solid var(--ink); box-shadow: var(--shadow-sm); font-family: var(--f-mono); font-weight: 700; font-size: 12px; padding: 5px 10px; transform: rotate(6deg); }
+.sticker { position: absolute; right: 0; top: 4%; z-index: 3; background: var(--pink); border: 3px solid var(--ink); box-shadow: var(--shadow-sm); font-family: var(--f-mono); font-weight: 700; font-size: 12px; padding: 5px 10px; transform: rotate(6deg); }
 .avatar-wrap { position: relative; max-width: 380px; width: 100%; margin-inline: auto; }
 
 /* marquee */
@@ -239,8 +240,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--yellow); }
       <div class="avatar">
         <span aria-hidden="true">Y.</span>
         <img src="assets/photo.jpg" alt="Yash Bankhele" onerror="this.remove()">
-        <div class="avatar-cap"><span style="all:unset">AVATAR.JPG</span><span style="all:unset">AI / DS / 2026</span></div>
       </div>
+      <div class="avatar-tag"><span>AVATAR.JPG</span><span>AI / DS / 2026</span></div>
     </div>
   </div>
 
