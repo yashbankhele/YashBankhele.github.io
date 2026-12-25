@@ -251,6 +251,61 @@ footer b{color:var(--ink)}
   .reveal{opacity:1;transform:none;transition:none}
   .ticker .track{animation:none}
 }
+
+   /* ---------- Mobile fixes (phone layout) ---------- */
+@media(max-width:900px){
+  .topbar .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:12px;padding-bottom:10px}
+  .topbar nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:20px;padding-bottom:4px;scrollbar-width:none}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{white-space:nowrap;font-size:.88rem}
+  html{scroll-padding-top:104px}
+  .masthead{padding-top:34px}
+  .masthead .kicker{flex-direction:column;gap:6px;font-size:.74rem}
+  .masthead h1{font-size:clamp(3.1rem,16vw,4.6rem);padding:24px 0 4px}
+  .masthead .standfirst{gap:24px;padding:22px 0 30px}
+  .standfirst .lede{font-size:1.22rem}
+  .cta .btn{padding:12px 18px}
+  .stats div{padding:18px 16px}
+  .stats b{font-size:2rem}
+  .ticker{padding:11px 0}
+  .ticker .track{font-size:1rem}
+  section{padding:48px 0 4px}
+  .sec-head{gap:12px;padding-bottom:12px}
+  .sec-head h2{font-size:clamp(1.9rem,8.5vw,2.6rem)}
+  .sec-head .note{display:none}
+  .about{gap:28px;padding-top:26px}
+  .about .txt{font-size:1.02rem}
+  .about blockquote{font-size:1.25rem;padding:18px 0}
+  .facts div{flex-direction:column;gap:2px;padding:11px 0}
+  .facts dd{text-align:left}
+  .service{padding:24px 0 4px}
+  .service h3{font-size:1.45rem}
+  .skill-row{padding:20px 0}
+  .skill-row h3{font-size:1.2rem}
+  .filters{flex-wrap:nowrap;overflow-x:auto;gap:20px;padding:18px 0 4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{white-space:nowrap}
+  .proj{grid-template-columns:36px 1fr;gap:6px 14px;padding:26px 2px}
+  .proj:hover{padding-left:6px}
+  .proj .num{padding-top:8px;font-size:.82rem}
+  .proj .cat{font-size:.66rem;letter-spacing:.12em}
+  .proj h3{font-size:1.65rem}
+  .proj .desc{grid-column:2;padding-top:4px;font-size:.96rem}
+  .proj .arrow{display:none}
+  .exp-item{padding:24px 0}
+  .exp-item h3{font-size:1.45rem}
+  .recog{gap:10px;flex-direction:column}
+  .contact{padding-bottom:60px}
+  .contact .big{font-size:clamp(2.7rem,13vw,4rem);padding:26px 0 6px}
+  .contact-grid{gap:36px;padding-top:22px}
+  .mail-line{font-size:1.08rem;overflow-wrap:anywhere}
+  .socials{gap:18px}
+  footer .wrap{flex-direction:column;gap:8px}
+}
+@media(max-width:640px){
+  .certs{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
