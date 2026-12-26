@@ -424,7 +424,20 @@ footer a{color:#f0b8a8}
 }  
 
 
+/* ---------- Mobile Hire Me always visible ---------- */
+@media(max-width:900px){
+  .topbar nav a.hire{
+    position:fixed;right:16px;bottom:76px;z-index:95;
+    padding:12px 22px;border-radius:999px;
+    background:var(--accent);color:var(--paper);
+    font-weight:700;font-size:.92rem;
+    box-shadow:0 10px 24px rgba(191,59,38,.38);
+    border:2px solid var(--paper);
+  }
+  .topbar nav a.hire:active{transform:scale(.96)}
+}
 
+   
    
 </style>
 </head>
