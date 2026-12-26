@@ -306,10 +306,64 @@ footer b{color:var(--ink)}
   .certs{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
 }
+
+
+
+   /* ---------- UX upgrade: clear categories, same editorial theme ---------- */
+body{line-height:1.7}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100}
+#toTop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-decoration:none;font-size:1.15rem;opacity:0;pointer-events:none;transition:opacity .25s,background .15s;z-index:90;box-shadow:0 8px 22px rgba(26,22,17,.25)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--accent)}
+.contents{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:20px 0 4px}
+.contents-label{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.contents a{font-weight:600;font-size:.9rem;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;transition:background .15s,color .15s}
+.contents a b{font-family:var(--mono);font-size:.76rem;color:var(--accent);margin-right:6px}
+.contents a:hover{background:var(--ink);color:var(--paper)}
+.contents a:hover b{color:var(--paper)}
+section{padding:88px 0 4px}
+.sec-head{align-items:center;background:var(--paper2);border:1px solid var(--hair);border-top:3px solid var(--ink);padding:20px 24px;margin-bottom:30px}
+.sec-head .no{background:var(--accent);color:var(--paper);padding:5px 11px;border-radius:999px;font-size:.8rem}
+#services,#certs{background:rgba(243,236,221,.55);border:1px solid var(--hair);padding:64px 30px 44px;margin-top:88px}
+#services .sec-head,#certs .sec-head{background:var(--paper)}
+.facts{background:var(--paper2);border:1px solid var(--hair);padding:6px 22px}
+.service{border:1px solid var(--hair);border-top:3px solid var(--accent);background:var(--paper);padding:28px 26px 24px}
+.services{gap:22px}
+#skills .reveal{border:1px solid var(--hair);background:var(--paper)}
+.skill-row{padding:22px 26px}
+.skill-row:hover{background:var(--paper2)}
+.exp{gap:22px}
+.exp-item{border:1px solid var(--hair);background:var(--paper);padding:28px 28px 24px}
+.certs{gap:18px}
+.cert{border:1px solid var(--hair);background:var(--paper);padding:22px}
+.contact-grid .pitch{border:1px solid var(--hair);background:var(--paper2);padding:30px}
+.contact-grid form{border:1px solid var(--hair);background:var(--paper);padding:30px}
+.filters{gap:10px;padding:4px 0 10px}
+.filters button{border:1.5px solid var(--ink);border-radius:999px;padding:8px 18px;color:var(--ink)}
+.filters button:hover{background:var(--paper2)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.proj .cat{display:inline-block;border:1px solid var(--hair);background:var(--paper2);border-radius:999px;padding:4px 12px;color:var(--muted);margin-bottom:12px}
+#project-grid{border-top:1px solid var(--hair)}
+@media(max-width:900px){
+  section{padding:56px 0 4px}
+  #services,#certs{padding:44px 18px 34px;margin-top:56px}
+  .sec-head{padding:16px 18px;margin-bottom:24px}
+  .contents{flex-wrap:nowrap;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}
+  .contents::-webkit-scrollbar{display:none}
+  .contents a{white-space:nowrap;padding:6px 14px;font-size:.86rem}
+  .contents-label{display:none}
+  .skill-row{padding:18px}
+  .exp-item,.contact-grid .pitch,.contact-grid form{padding:22px}
+  #toTop{right:16px;bottom:16px;width:42px;height:42px}
+}
+   
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
+
+   <div id="progress"></div>
+<a id="toTop" href="#top" aria-label="Back to top">↑</a>
 
 <header class="topbar">
   <div class="wrap">
@@ -652,6 +706,15 @@ footer b{color:var(--ink)}
       "?subject=" + encodeURIComponent("Portfolio enquiry from " + name) +
       "&body=" + encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")");
   });
+ var bar = document.getElementById("progress"), toTop = document.getElementById("toTop");
+ function onScroll() {
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  toTop.classList.toggle("show", h.scrollTop > 600);
+}
+document.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 })();
 </script>
 </body>
