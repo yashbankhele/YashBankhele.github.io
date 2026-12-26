@@ -98,6 +98,16 @@ section{padding:72px 0 4px}
 .sec-head h2 em{font-style:italic;font-weight:600;color:var(--accent)}
 .sec-head .note{margin-left:auto;font-family:var(--mono);font-size:.76rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;text-align:right}
 
+  <nav class="contents" aria-label="Contents">
+  <span class="contents-label">Contents</span>
+  <a href="#about"><b>01</b>About</a>
+  <a href="#services"><b>02</b>What I Do</a>
+  <a href="#skills"><b>03</b>Skills</a>
+  <a href="#work"><b>04</b>Projects</a>
+  <a href="#experience"><b>05</b>Experience</a>
+  <a href="#certs"><b>06</b>Certifications</a>
+  <a href="#contact"><b>07</b>Contact</a>
+</nav>
 /* about */
 .about{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;padding-top:34px;align-items:start}
 .about .txt{font-size:1.1rem;color:#38322a}
@@ -356,6 +366,65 @@ section{padding:88px 0 4px}
   .exp-item,.contact-grid .pitch,.contact-grid form{padding:22px}
   #toTop{right:16px;bottom:16px;width:42px;height:42px}
 }
+ /* ---------- Professional polish v3 (desktop + mobile) ---------- */
+body{background-image:radial-gradient(rgba(26,22,17,.045) 1px,transparent 1px);background-size:26px 26px}
+.topbar nav{align-items:center}
+.topbar nav a.hire{background:var(--accent);color:var(--paper);padding:8px 18px;border-radius:999px}
+.topbar nav a.hire:hover{background:var(--ink);color:var(--paper)}
+.topbar nav a.hire.active{border-bottom:0;color:var(--paper)}
+.btn{box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.masthead .standfirst .lede{border-left:3px solid var(--accent);padding-left:22px}
+.stats{gap:14px;border:0}
+.stats div{background:#fffdf8;border:1px solid var(--hair);border-top:3px solid var(--accent);padding:24px}
+.stats div:last-child{border-right:1px solid var(--hair)}
+.contents{position:sticky;top:57px;z-index:55;background:rgba(250,246,238,.94);backdrop-filter:blur(8px);padding:14px 0;border-bottom:1px solid var(--hair)}
+.profile-head{display:flex;gap:16px;align-items:center;padding:18px 0 16px;border-bottom:1px solid var(--hair)}
+.profile-head .monogram{width:58px;height:58px;flex:none;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:1.25rem}
+.profile-head b{font-family:var(--serif);font-size:1.2rem;display:block;line-height:1.2}
+.profile-head small{color:var(--muted);font-size:.88rem;line-height:1.45;display:block;margin-top:3px}
+.service,.exp-item,.cert{box-shadow:0 2px 10px rgba(26,22,17,.045)}
+.service:hover,.cert:hover{border-color:var(--accent)}
+.skill-row p{line-height:1.9}
+.skill-row p b{border-bottom:2px solid rgba(191,59,38,.35)}
+#project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;border-top:0}
+.proj{display:flex;flex-direction:column;background:#fffdf8;border:1px solid var(--hair);border-top:3px solid var(--ink);padding:28px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.proj:hover{transform:translateY(-4px);padding-left:28px;border-top-color:var(--accent);box-shadow:0 16px 34px rgba(26,22,17,.10);background:#fffdf8}
+.proj .num{padding-top:0;margin-bottom:14px}
+.proj .desc{flex:1;padding-top:10px}
+.proj .arrow{align-self:flex-end;padding-top:14px;font-size:1.5rem}
+.filters button{font-size:.82rem}
+.exp-item{position:relative}
+.exp-item::before{content:"";position:absolute;left:-1px;top:34px;width:4px;height:44px;background:var(--accent)}
+input,textarea{background:#fffdf8;border:1px solid var(--hair);border-bottom:1.5px solid var(--ink);padding:13px 14px}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(191,59,38,.12)}
+footer{background:var(--ink);color:#cfc6b4;border-top:0;margin-top:0}
+footer b{color:var(--paper)}
+footer a{color:#f0b8a8}
+@media(max-width:900px){
+  .topbar nav a.hire{padding:6px 14px}
+  .contents{top:97px;padding:10px 0}
+  .masthead .standfirst .lede{padding-left:16px}
+  .stats{gap:10px}
+  .stats div{padding:18px 16px}
+  #project-grid{grid-template-columns:1fr;gap:16px}
+  .proj{padding:24px 22px}
+  .proj:hover{padding-left:22px;transform:none}
+  .proj .desc{grid-column:auto}
+  .proj .arrow{display:block}
+  .profile-head{padding:14px 0}
+  .btn{box-shadow:3px 3px 0 var(--ink)}
+}
+@media(max-width:480px){
+  .cta{display:grid;grid-template-columns:1fr}
+  .cta .btn{text-align:center}
+  .stats{grid-template-columns:1fr 1fr}
+  .sec-head h2{font-size:1.85rem}
+  .contact .big{font-size:2.7rem}
+}  
+
+
+
    
 </style>
 </head>
@@ -375,6 +444,7 @@ section{padding:88px 0 4px}
       <a href="#work">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
+      <a class="hire" href="#contact">Hire Me</a>
     </nav>
     <div class="loc">PUNE, INDIA · VOL. 01</div>
   </div>
@@ -434,6 +504,7 @@ section{padding:88px 0 4px}
         <blockquote>"Python calculates the numbers. Clear analysis explains what to do next."</blockquote>
       </div>
       <dl class="facts reveal">
+        <div class="profile-head"><span class="monogram">YB</span><span><b>Yash Bankhele</b><small>Data Analyst · AI/ML Developer<br>Pune, Maharashtra</small></span></div>
         <div><dt>Location</dt><dd>Pune, Maharashtra</dd></div>
         <div><dt>Status</dt><dd>Open to work</dd></div>
         <div><dt>Degree</dt><dd>B.E. AI &amp; Data Science</dd></div>
