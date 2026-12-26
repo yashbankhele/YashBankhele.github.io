@@ -437,7 +437,11 @@ footer a{color:#f0b8a8}
   .topbar nav a.hire:active{transform:scale(.96)}
 }
 
-   
+   /* ---------- Mobile Hire Me position fix ---------- */
+@media(max-width:900px){
+  .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
+  .topbar nav a.hire{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
    
 </style>
 </head>
